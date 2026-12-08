@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한글 문서 뷰어</title>
+<style>
+body{margin:0;background:#eceae4;font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#1b1b1b}
+.bar{position:sticky;top:0;z-index:1;display:flex;gap:12px;align-items:center;background:#003366;color:#fff;padding:8px 16px;font-size:13px}
+.bar b{font-size:14px}.bar span{flex:1;opacity:.85}
+.open{background:#fff;color:#003366;font-weight:700;border-radius:999px;padding:5px 14px;cursor:pointer}
+.embedded .open{display:none}
+#pages{padding:18px 12px 40px}
+.pg{width:min(100%,1200px);margin:0 auto 18px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.pg svg{display:block;width:100%;height:auto}
+.drop{max-width:720px;margin:40px auto;border:2px dashed #9aa3b2;border-radius:12px;padding:60px 20px;text-align:center;color:#5d6675;font-size:16px;line-height:1.7;background:#fff}
+.over .drop{border-color:#003366;color:#003366;background:#f3f6fc}
+@media print{.bar{display:none}body{background:#fff}#pages{padding:0}.pg{box-shadow:none;margin:0 auto;width:100%;break-after:page}}
+</style></head>
+<body>
+<div class="bar"><b id="name">한글 문서 뷰어</b><span id="info">한글 문서를 쪽 모양 그대로 표시합니다. 글꼴이 없으면 줄바꿈이 한글에서 열었을 때와 조금 다를 수 있습니다.</span><label class="open">파일 열기<input type="file" id="pick" accept=".hwpx,.hwp" hidden></label></div>
+<div id="pages"><p class="drop">한글 파일(.hwpx, .hwp)을 이 창에 끌어다 놓거나 「파일 열기」를 누르세요.<br>파일은 이 컴퓨터 안에서만 읽습니다.</p></div>
+<script id="doc" type="application/base64" data-name=""></script>
+<script src="rhwp/rhwp_bundle.js"></script>
+<script>
+(function () {
+  // Pages are drawn by rhwp (https://github.com/edwardkim/rhwp, MIT), packed in rhwp/rhwp_bundle.js.
+  var pages = document.getElementById("pages"), title = document.getElementById("name"), engine = null;
+  function bytesOf(base64) { var bin = atob(base64), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  function note(text) {
+    var p = document.createElement("p"); p.className = "drop";
+    text.split("\n").forEach(function (line, i) { if (i) p.appendChild(document.createElement("br")); p.appendChild(document.createTextNode(line)); });
+    pages.textContent = ""; pages.appendChild(p);
+  }
+  // The renderer module, started once: its source is imported from a blob so the page also works when opened from disk.
+  function load() {
+    if (engine) return engine;
+    var bundle = window.RHWP_BUNDLE;
+    if (!bundle) return Promise.reject(new Error("rhwp bundle is missing"));
+    var canvas = document.createElement("canvas").getContext("2d"), font = "";
+    globalThis.measureTextWidth = function (f, text) { if (f !== font) { canvas.font = f; font = f; } return canvas.measureText(text).width; };
+    var url = URL.createObjectURL(new Blob([bundle.source], { type: "text/javascript" }));
+    engine = Promise.all([import(url), new Response(new Blob([bytesOf(bundle.wasmGzip)]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()])
+      .then(function (got) { URL.revokeObjectURL(url); return got[0].default({ module_or_path: got[1] }).then(function () { return got[0]; }); });
+    return engine;
+  }
+  function show(bytes, name) {
+    title.textContent = name; document.title = name;
+    return load().then(function (rhwp) {
+      var doc = new rhwp.HwpDocument(bytes), out = document.createDocumentFragment();
+      try {
+        for (var p = 0, n = doc.pageCount(); p < n; p++) {
+          var box = document.createElement("div"); box.className = "pg"; box.innerHTML = doc.renderPageSvg(p);
+          var svg = box.querySelector("svg");
+          if (svg && !svg.getAttribute("viewBox")) svg.setAttribute("viewBox", "0 0 " + parseFloat(svg.getAttribute("width")) + " " + parseFloat(svg.getAttribute("height")));
+          out.appendChild(box);
+        }
+      } finally { doc.free(); }
+      pages.textContent = ""; pages.appendChild(out); scrollTo(0, 0);
+    }).catch(function (error) {
+      console.error(error);
+      note(window.RHWP_BUNDLE ? "이 파일을 읽지 못했습니다. 한글 문서(.hwpx, .hwp)인지 확인해 주세요." : "문서를 그리는 엔진을 찾지 못했습니다.\n이 파일과 같은 폴더에 rhwp 폴더가 있어야 합니다.");
+    });
+  }
+  function read(file) { if (file) file.arrayBuffer().then(function (buf) { show(new Uint8Array(buf), file.name); }); }
+  document.getElementById("pick").addEventListener("change", function (e) { read(e.target.files[0]); });
+  addEventListener("dragover", function (e) { e.preventDefault(); document.body.classList.add("over"); });
+  addEventListener("dragleave", function () { document.body.classList.remove("over"); });
+  addEventListener("drop", function (e) { e.preventDefault(); document.body.classList.remove("over"); read(e.dataTransfer.files[0]); });
+  // A page made for one document carries it in the doc element.
+  var held = document.getElementById("doc"), text = held.textContent.trim();
+  if (text) { document.body.classList.add("embedded"); show(bytesOf(text), held.dataset.name); }
+})();
+</script>
+</body></html>

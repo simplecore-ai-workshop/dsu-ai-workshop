@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""xlsx_tool.py : 엑셀(xlsx) 파일을 읽고 만드는 도구. 파이썬 표준 라이브러리만 씁니다. (엑셀·openpyxl 없이 동작)
+"""xlsx_tool.py : 엑셀(xlsx) 파일을 읽고 만드는 도구. Python 표준 라이브러리만 씁니다. (엑셀·openpyxl 없이 동작)
 
   python xlsx_tool.py read  파일.xlsx            모든 시트를 행 번호와 함께 글자로 출력 (--json 을 붙이면 JSON)
   python xlsx_tool.py write 내용.json -o 결과.xlsx  JSON으로 적은 표를 엑셀 파일로 저장
