@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가온대학교 성적 입력 예시 화면</title>
+<meta name="claude:search" content="가상의 대학인 가온대학교의 종합정보시스템 성적 입력 화면을 본뜬 교육용 예시 페이지다. 수강생 여덟 명의 쪽지시험 점수와 비고를 표에 입력하고 임시 저장한 뒤, 교수 확인을 체크해 최종 제출한다. 대학 학사 포털처럼 상단 메뉴, 왼쪽 메뉴 트리, 조회 조건, 입력 표로 이루어져 있다. 브라우저 자동화 시연용 연습 화면, 학사정보시스템 목업.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 한 가지 밝은 화면으로 고정한 대학 행정 시스템. 왼쪽 메뉴 + 본문 2단, 좁은 화면에서는 1단 */
+:root{color-scheme:light;--navy:#17376b;--blue:#2c6bb3;--sky:#eaf1fa;--line:#d3d9e3;--bg:#f2f4f7;--ink:#1e2530;--sub:#5d6878;--red:#c62828;--green:#1b7a45;--amber:#a86400;
+  --font:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5}
+button,input,select{font-family:inherit;font-size:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid #f2a100;outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top-in{max-width:1280px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.brand svg{flex:none}
+.brand b{font-size:19px;color:var(--navy);letter-spacing:-.3px}
+.brand span{font-size:12px;color:var(--sub);display:block;margin-top:-2px}
+.sample{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:3px;padding:1px 6px;white-space:nowrap}
+.user{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.user strong{color:var(--ink)}
+.user button{border:1px solid var(--line);background:#fff;border-radius:3px;padding:3px 9px;cursor:pointer;color:var(--ink)}
+.user button:hover{background:var(--sky)}
+#sess{font-variant-numeric:tabular-nums;color:var(--red);font-weight:500}
+.gnb{background:var(--navy)}
+.gnb-in{max-width:1280px;margin:0 auto;padding:0 8px;display:flex;overflow-x:auto}
+.gnb a{color:#dfe7f5;text-decoration:none;padding:11px 18px;font-size:15px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+.gnb a[aria-current]{color:#fff;border-bottom-color:#ffc93c;background:rgba(255,255,255,.08)}
+</style>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 9v12c0 9-6.5 14.5-16 17C10.500 35.500 4 30 4 21V9z" fill="#17376b"/><path d="M11 23c3-5 6-5 9 0s6 5 9 0" fill="none" stroke="#ffc93c" stroke-width="2.600" stroke-linecap="round"/><circle cx="20" cy="13.500" r="3.600" fill="#fff"/></svg>
+      <div><b>가온대학교 종합정보시스템</b><span>GAON UNIVERSITY Information System</span></div>
+      <span class="sample">교육용 예시 화면</span>
+    </div>
+    <div class="user">
+      <span><strong>나주연</strong> 교수 (응급구조학과)</span>
+      <span>자동 로그아웃 <span id="sess">30:00</span></span>
+      <button type="button" id="btn-extend">연장</button>
+      <button type="button" id="btn-logout">로그아웃</button>
+    </div>
+  </div>
+</header>
+<nav class="gnb" aria-label="주 메뉴"><div class="gnb-in">
+  <a href="#grade">학적</a><a href="#grade">수업</a><a href="#grade" aria-current="page">성적</a><a href="#grade">상담</a><a href="#grade">연구·산학</a><a href="#grade">행정</a>
+</div></nav>
+
+<style>
+.wrap{max-width:1280px;margin:0 auto;padding:16px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px}
+.lnb{background:#fff;border:1px solid var(--line);align-self:start}
+.lnb h2{margin:0;background:var(--blue);color:#fff;font-size:15px;padding:10px 14px}
+.lnb h3{margin:0;font-size:13px;padding:9px 14px 5px;color:var(--navy);border-top:1px solid var(--line)}
+.lnb ul{list-style:none;margin:0;padding:0 0 6px}
+.lnb li a{display:block;padding:5px 14px 5px 24px;text-decoration:none;color:var(--ink);font-size:13.500px}
+.lnb li a:hover{background:var(--sky)}
+.lnb li a[aria-current]{background:var(--sky);color:var(--navy);font-weight:700;box-shadow:inset 3px 0 0 var(--blue)}
+main{min-width:0}
+.crumb{font-size:12px;color:var(--sub);margin:0 0 4px}
+h1{font-size:21px;margin:0 0 12px;color:var(--navy);letter-spacing:-.3px;text-wrap:balance}
+.panel{background:#fff;border:1px solid var(--line);margin-bottom:12px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.lnb{display:none}}
+</style>
+<div class="wrap" id="grade">
+  <aside class="lnb" aria-label="성적 메뉴">
+    <h2>성적</h2>
+    <h3>성적관리</h3>
+    <ul><li><a href="#grade" aria-current="page">평소 점수 입력</a></li><li><a href="#grade">중간·기말 성적 입력</a></li><li><a href="#grade">성적 조회</a></li><li><a href="#grade">성적 정정 신청</a></li></ul>
+    <h3>이의신청</h3>
+    <ul><li><a href="#grade">이의신청 처리</a></li><li><a href="#grade">처리 내역</a></li></ul>
+    <h3>통계</h3>
+    <ul><li><a href="#grade">교과목별 성적 분포</a></li></ul>
+  </aside>
+
+  <main>
+    <p class="crumb">홈 &gt; 성적 &gt; 성적관리 &gt; 평소 점수 입력</p>
+    <h1>평소 점수 입력</h1>
+
+<style>
+.cond{display:flex;flex-wrap:wrap;gap:10px 18px;padding:12px 14px;align-items:end;background:var(--sky);border-bottom:1px solid var(--line)}
+.cond label{display:grid;gap:3px;font-size:12px;color:var(--sub)}
+.cond select{border:1px solid #b9c2d0;background:#fff;padding:5px 8px;border-radius:2px;min-width:92px;max-width:100%}
+.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;padding:6px 16px;border-radius:2px;cursor:pointer;font-weight:500}
+.btn:hover{background:#0f2a55}
+.btn.line{background:#fff;color:var(--navy)}
+.btn.line:hover{background:var(--sky)}
+.btn:disabled{background:#c9ced7;border-color:#c9ced7;color:#fff;cursor:not-allowed}
+.note{margin:0;padding:9px 14px;font-size:13px;color:var(--sub)}
+.note b{color:var(--red);font-weight:500}
+</style>
+    <section class="panel" aria-label="조회 조건">
+      <form class="cond" id="cond">
+        <label for="c-year">학년도<select id="c-year"><option>2026</option></select></label>
+        <label for="c-term">학기<select id="c-term"><option>2학기</option></select></label>
+        <label for="c-course">교과목<select id="c-course"><option>응급처치학 및 실습 (EMT3021-01)</option></select></label>
+        <label for="c-item">평가 항목<select id="c-item"><option>쪽지시험 14주차 (100점)</option></select></label>
+        <button class="btn" type="submit" id="btn-search">조회</button>
+      </form>
+      <p class="note">입력 기간 <b>2026.12.07.(월) ~ 2026.12.18.(금)</b> · 임시 저장한 점수는 최종 제출 전까지 고칠 수 있습니다. 최종 제출 후에는 성적 정정 신청으로만 바꿀 수 있습니다.</p>
+    </section>
+
+<style>
+.sum{display:flex;flex-wrap:wrap;gap:8px 22px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
+.sum b{font-size:16px;font-variant-numeric:tabular-nums;color:var(--navy)}
+.state{margin-left:auto;font-weight:700;padding:2px 10px;border-radius:10px;font-size:12px;background:#eef0f3;color:var(--sub)}
+.state.saved{background:#fff4dc;color:var(--amber)}
+.state.done{background:#e2f4ea;color:var(--green)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:center;white-space:nowrap}
+thead th{background:#f6f8fb;border-top:2px solid var(--navy);font-weight:700;font-size:13px;color:var(--navy)}
+td.l{text-align:left}
+td input{border:1px solid #b9c2d0;padding:5px 7px;border-radius:2px;background:#fff;color:var(--ink)}
+td input.score{width:74px;text-align:right;font-variant-numeric:tabular-nums}
+td input.memo{width:100%;min-width:200px}
+td input:disabled{background:#f1f3f6;color:var(--sub)}
+td input.bad{border-color:var(--red);background:#fff3f3}
+.st{font-size:12px;color:var(--sub)}
+.st.in{color:var(--blue)}.st.saved{color:var(--amber)}.st.done{color:var(--green)}
+.acts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 14px}
+.acts label{display:flex;align-items:center;gap:6px;margin-left:auto}
+.acts .reset{border:0;background:none;color:var(--sub);text-decoration:underline;cursor:pointer;padding:0;font-size:12px}
+#msg{min-height:20px;margin:0;padding:0 14px 12px;font-size:13px;color:var(--navy)}
+#msg.err{color:var(--red)}
+</style>
+    <section class="panel" aria-label="성적 입력">
+      <div class="sum">
+        <span>수강 인원 <b id="n-all">8</b>명</span><span>입력 <b id="n-in">0</b>명</span><span>미입력 <b id="n-no">8</b>명</span><span>평균 <b id="n-avg">-</b></span>
+        <span class="state" id="state">작성 중</span>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">순번</th><th scope="col">학번</th><th scope="col">성명</th><th scope="col">학과</th><th scope="col">학년</th><th scope="col">점수</th><th scope="col">비고</th><th scope="col">상태</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="acts">
+        <button class="btn line" type="button" id="btn-save">임시 저장</button>
+        <button class="btn" type="button" id="btn-submit" disabled>최종 제출</button>
+        <button class="reset" type="button" id="btn-reset">예시 화면 처음으로</button>
+        <label for="chk-confirm"><input type="checkbox" id="chk-confirm"> 입력한 점수를 직접 확인했습니다 (교수 확인)</label>
+      </div>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</div>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(20,30,50,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.on{display:flex}
+.dlg div{background:#fff;border-top:4px solid var(--navy);max-width:420px;width:100%;padding:18px 20px}
+.dlg h2{margin:0 0 8px;font-size:17px;color:var(--navy)}
+.dlg p{margin:0 0 16px}
+.dlg footer{display:flex;gap:8px;justify-content:flex-end}
+.foot{border-top:1px solid var(--line);background:#fff;margin-top:8px}
+.foot-in{max-width:1280px;margin:0 auto;padding:14px 16px 22px;font-size:12px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 18px}
+.foot-in strong{color:var(--ink)}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+  <div>
+    <h2 id="dlg-t">최종 제출</h2>
+    <p>최종 제출하면 점수를 더 고칠 수 없습니다. 제출하시겠습니까?</p>
+    <footer><button class="btn line" type="button" id="dlg-no">취소</button><button class="btn" type="button" id="dlg-yes">제출</button></footer>
+  </div>
+</div>
+<footer class="foot"><div class="foot-in">
+  <strong>가온대학교</strong><span>전라남도 다온시 가온로 77</span><span>대표전화 061-100-2026</span><span>개인정보처리방침</span>
+  <span>COPYRIGHT © GAON UNIVERSITY. ALL RIGHTS RESERVED.</span>
+  <span>이 화면은 AI 실무 특강을 위해 만든 교육용 예시입니다. 가온대학교와 화면 속 인물은 모두 가상이며, 입력한 내용은 이 브라우저에만 저장됩니다.</span>
+</div></footer>
+
+<script>
+(function () {
+  var STUDENTS = [["20263101","배하나"],["20263102","강영산"],["20263103","홍어진"],["20263104","윤슬기"],["20263105","남평화"],["20263106","금성우"],["20263107","이노을"],["20263108","나다운"]];
+  var KEY = "gaon-grade-entry-v1";
+  var st = { rows: {}, saved: false, done: false };
+  function $(id) { return document.getElementById(id); }
+  function load() { try { var v = JSON.parse(localStorage.getItem(KEY)); if (v && v.rows) st = v; } catch (e) {} }
+  function store() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function say(t, err) { var m = $("msg"); m.textContent = t; m.className = err ? "err" : ""; }
+
+  function render() {
+    var tb = $("rows"); tb.innerHTML = "";
+    STUDENTS.forEach(function (s, i) {
+      var r = st.rows[s[0]] || { score: "", memo: "" };
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + (i + 1) + "</td><td>" + s[0] + "</td><td>" + s[1] + "</td><td>응급구조학과</td><td>3</td>" +
+        '<td><input class="score" type="text" inputmode="numeric" id="score-' + s[0] + '" name="score-' + s[0] + '" aria-label="' + s[0] + " " + s[1] + ' 점수" maxlength="3" autocomplete="off"></td>' +
+        '<td class="l"><input class="memo" type="text" id="memo-' + s[0] + '" name="memo-' + s[0] + '" aria-label="' + s[0] + " " + s[1] + ' 비고" maxlength="60" autocomplete="off"></td>' +
+        '<td><span class="st" id="st-' + s[0] + '"></span></td>';
+      tb.appendChild(tr);
+      $("score-" + s[0]).value = r.score; $("memo-" + s[0]).value = r.memo;
+    });
+    refresh();
+  }
+  function valid(v) { return v === "" || (/^\d{1,3}$/.test(v) && +v <= 100); }
+  function refresh() {
+    var n = 0, sum = 0, cnt = 0, bad = 0;
+    STUDENTS.forEach(function (s) {
+      var sc = $("score-" + s[0]), me = $("memo-" + s[0]), v = sc.value.trim(), ok = valid(v), filled = v !== "" || me.value.trim() !== "";
+      sc.classList.toggle("bad", !ok); if (!ok) bad++;
+      sc.disabled = me.disabled = st.done;
+      if (filled) n++;
+      if (ok && v !== "") { sum += +v; cnt++; }
+      var el = $("st-" + s[0]);
+      el.textContent = st.done ? "제출 완료" : !filled ? "미입력" : st.saved ? "임시 저장" : "입력";
+      el.className = "st " + (st.done ? "done" : !filled ? "" : st.saved ? "saved" : "in");
+    });
+    $("n-in").textContent = n; $("n-no").textContent = STUDENTS.length - n;
+    $("n-avg").textContent = cnt ? (sum / cnt).toFixed(1) + "점" : "-";
+    var e = $("state");
+    e.textContent = st.done ? "제출 완료" : st.saved ? "임시 저장됨" : "작성 중";
+    e.className = "state" + (st.done ? " done" : st.saved ? " saved" : "");
+    $("btn-save").disabled = st.done;
+    $("chk-confirm").disabled = st.done;
+    $("btn-submit").disabled = st.done || !st.saved || !$("chk-confirm").checked;
+    return bad;
+  }
+  function collect() { STUDENTS.forEach(function (s) { st.rows[s[0]] = { score: $("score-" + s[0]).value.trim(), memo: $("memo-" + s[0]).value.trim() }; }); }
+
+  $("rows").addEventListener("input", function () { if (st.saved) { st.saved = false; $("chk-confirm").checked = false; } refresh(); say(""); });
+  $("btn-save").addEventListener("click", function () {
+    if (refresh()) { say("점수는 0부터 100까지의 숫자로 입력해 주세요. 빨갛게 표시된 칸을 확인하세요.", true); return; }
+    collect(); st.saved = true; store();
+    var n = refresh() || 0;
+    say("임시 저장했습니다. (" + $("n-in").textContent + "명 입력, " + $("n-no").textContent + "명 미입력) 최종 제출 전까지 고칠 수 있습니다.");
+  });
+  $("chk-confirm").addEventListener("change", function () { refresh(); if (this.checked && !st.saved) say("먼저 임시 저장을 눌러 주세요.", true); });
+  $("btn-submit").addEventListener("click", function () { $("dlg").classList.add("on"); $("dlg-no").focus(); });
+  $("dlg-no").addEventListener("click", function () { $("dlg").classList.remove("on"); $("btn-submit").focus(); });
+  $("dlg-yes").addEventListener("click", function () { $("dlg").classList.remove("on"); st.done = true; store(); refresh(); say("최종 제출했습니다. 이후 변경은 성적 정정 신청으로 할 수 있습니다."); });
+  $("btn-reset").addEventListener("click", function () { st = { rows: {}, saved: false, done: false }; store(); $("chk-confirm").checked = false; render(); say("예시 화면을 처음 상태로 되돌렸습니다."); });
+  $("cond").addEventListener("submit", function (e) { e.preventDefault(); say("응급처치학 및 실습 (EMT3021-01) 쪽지시험 14주차, 수강생 8명을 조회했습니다."); });
+  $("btn-logout").addEventListener("click", function () { say("교육용 예시 화면이라 로그인과 로그아웃이 없습니다."); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("dlg").classList.remove("on"); });
+
+  var left = 1800;
+  function tick() { left = left > 0 ? left - 1 : 1800; var m = Math.floor(left / 60), s = left % 60; $("sess").textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }
+  $("btn-extend").addEventListener("click", function () { left = 1800; tick(); say("자동 로그아웃 시간을 30분으로 연장했습니다."); });
+  setInterval(tick, 1000);
+
+  load(); render();
+})();
+</script>
+</body>
+</html>
