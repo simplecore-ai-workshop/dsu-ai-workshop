@@ -204,7 +204,7 @@ def cmd_fill(a):
             if t.text and old in t.text:
                 t.text = t.text.replace(old, str(new))
                 cnt += 1
-        print("replace %-14s %s" % (old[:14], "%d곳 바꿈" % cnt if cnt else "!! 찾지 못함"))
+        print("replace '%s' : %s" % (old, "%d곳 바꿈" % cnt if cnt else "!! 찾지 못함"))
     save(a.out, files, order, root)
     print("저장: " + a.out)
 
@@ -514,7 +514,7 @@ def cmd_build(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="한글(hwpx) 문서 도구", epilog="자세한 예는 이 파일 맨 위 설명을 보세요.")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("text"); s.add_argument("file"); s.set_defaults(fn=cmd_text)
     s = sub.add_parser("fill"); s.add_argument("file"); s.add_argument("spec"); s.add_argument("-o", "--out", required=True); s.set_defaults(fn=cmd_fill)
